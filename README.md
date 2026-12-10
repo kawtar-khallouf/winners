@@ -109,3 +109,54 @@ git push -u origin BRANCH_winners
 **Important:** if `BRANCH_winners` already exists remotely, use `git switch --track origin/BRANCH_winners` instead of `git switch -c`. Only submit on the branch after verifying `git branch --show-current` prints `BRANCH_winners`.
 
 No write permission to the central repository is needed. `COLLABORATION.md` in the original starter is outdated according to the Dec 9 organizer clarification.
+
+<!-- VERICLAIM_DEMO_START -->
+## Demo screenshots - 4 synthetic insurance claims
+
+The screenshots below were captured from the locally running VeriClaim dashboard on the organizer-provided synthetic claim cases. The system is a **deterministic explainable prototype**, not a production or trained AI fraud detector.
+
+Run the demo using `python -m uvicorn app.main:app --reload` then open http://127.0.0.1:8000. Selecting a scenario in the left panel automatically analyzes that case; the **Lancer l’analyse** button re-runs the selected case and displays the last execution status.
+
+| Case | Observed decision | Screenshot |
+|---|---|---|
+| CLM-SYN-001 | Covered / automatic | [Open screenshot](demo/01_couverture.png) |
+| CLM-SYN-002 | Human review | [Open screenshot](demo/02_piece_absente.png) |
+| CLM-SYN-003 | Fraud review | [Open screenshot](demo/03_incoherences.png) |
+| CLM-SYN-004 | Not covered / automatic | [Open screenshot](demo/04_exclusion.png) |
+
+### Evidence from the local application
+
+**01. Covered claim - CLM-SYN-001**
+
+Covered / automatic. Risk 6/100; eligible payout EUR 1,550; clauses C-01 and C-05.
+
+![01. Covered claim](demo/01_couverture.png)
+
+**02. Missing supporting document - CLM-SYN-002**
+
+Human review. Missing supporting damage evidence / estimate; no fraud allegation.
+
+![02. Missing supporting document](demo/02_piece_absente.png)
+
+**03. Inconsistent information - CLM-SYN-003**
+
+Fraud review. Rule-based risk 90/100: amount mismatch and quote date discrepancy.
+
+![03. Inconsistent information](demo/03_incoherences.png)
+
+**04. Contract exclusion - CLM-SYN-004**
+
+Not covered / automatic. Mechanical failure excluded under clause C-02; risk 6/100.
+
+![04. Contract exclusion](demo/04_exclusion.png)
+
+### Reproduce the checks
+
+```bash
+python -m pytest -q
+python scripts/evaluate.py
+```
+
+See the [PDF report with four screenshot annexes](submission/REPORT_HACKSHIELD_WINNERS.pdf). The scores are heuristic and the visible synthetic tests are not independent performance estimates.
+
+<!-- VERICLAIM_DEMO_END -->
