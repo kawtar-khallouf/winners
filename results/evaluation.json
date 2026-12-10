@@ -1,0 +1,96 @@
+{
+  "dataset": "four public synthetic development examples, NOT blind evaluation",
+  "engine": "deterministic baseline; no trained fraud ML or computer vision",
+  "evaluated_at": "run locally",
+  "cases": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "expected_decision": "covered",
+      "predicted_decision": "covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "fraud_score": 0.06,
+      "citations_valid": true,
+      "expected_clauses_present": true,
+      "match": true,
+      "runtime_ms": 1.525
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "human_review",
+      "predicted_route": "human_review",
+      "fraud_score": 0.06,
+      "citations_valid": true,
+      "expected_clauses_present": true,
+      "match": true,
+      "runtime_ms": 0.352
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "fraud_review",
+      "predicted_route": "fraud_review",
+      "fraud_score": 0.9,
+      "citations_valid": true,
+      "expected_clauses_present": true,
+      "match": true,
+      "runtime_ms": 0.405
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "expected_decision": "not_covered",
+      "predicted_decision": "not_covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "fraud_score": 0.06,
+      "citations_valid": true,
+      "expected_clauses_present": true,
+      "match": true,
+      "runtime_ms": 0.225
+    }
+  ],
+  "metrics": {
+    "case_count": 4,
+    "decision_and_route_accuracy": 1,
+    "citation_validation_rate": 1,
+    "required_clause_recall": 1,
+    "human_or_fraud_review_rate": 0.5,
+    "mean_runtime_ms": 0.627,
+    "p95_runtime_ms_nearest_rank": 1.525
+  },
+  "perturbations": [
+    {
+      "test": "missing estimate",
+      "expected": "human_review",
+      "observed": "human_review",
+      "pass": true
+    },
+    {
+      "test": "inflated declaration",
+      "expected": "fraud_review",
+      "observed": "fraud_review",
+      "pass": true
+    },
+    {
+      "test": "invalid date",
+      "expected": "invalid_input",
+      "observed": "invalid_input",
+      "pass": true
+    },
+    {
+      "test": "unsafe attachment path ignored",
+      "expected": "automatic",
+      "observed": "automatic",
+      "pass": true
+    }
+  ],
+  "cautions": [
+    "Development cases are visible and cannot estimate out-of-sample accuracy.",
+    "Four cases cannot yield reliable fraud precision/recall/F1.",
+    "SVG caption extraction is not visual damage detection.",
+    "Monetary cost estimate excludes host CPU and human review."
+  ]
+}

@@ -1,33 +1,26 @@
-# Organisation du travail dans le depot central
+# Collaboration & GitHub submission — corrected organizer instructions
 
-## Acces necessaire
+**This file reflects the organizer's clarification email of December 9, 2026.**
+The older starter text requiring `Write` permission on the organizer's central
+repository was superseded. **Do NOT ask for central write access**.
 
-Un depot public permet de cloner le code, mais ne permet pas de pousser une branche. Pour pousser directement dans `BendaoudHamza/Hackathon_src`, chaque equipe doit recevoir le role **Write** comme collaborateur GitHub. Il est recommande d'ajouter un seul representant GitHub par equipe.
-
-## Regle de branche
-
-Chaque equipe cree une branche depuis `main` :
-
-```powershell
-git clone https://github.com/BendaoudHamza/Hackathon_src.git
-cd Hackathon_src
-git checkout -b team-01
-```
-
-Puis elle publie sa branche :
+1. Visit https://github.com/BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge and press **Fork**. One fork per team is sufficient.
+2. The fork owner may add teammates as collaborators in their **own fork** under **Settings → Collaborators**.
+3. Create a branch named exactly `BRANCH_<Registered-Squad-Name>`, with spaces replaced by dashes. Example: `BRANCH_Data-Wizards`.
+4. Work on this branch in the fork, commit the application source, test outputs, README and the final PDF report, and push before the deadline specified by the organizer.
+5. The reviewers will inspect the team fork and its correct branch directly. Do not push to the central repository.
 
 ```powershell
+git clone https://github.com/<YOUR-ACCOUNT>/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge.git
+cd HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
+git switch -c BRANCH_<YOUR-REGISTERED-SQUAD-NAME>
+# copy implementation into this local clone
 git add .
-git commit -m "Implement VeriClaim prototype"
-git push -u origin team-01
+git commit -m "VeriClaim implementation and report"
+git push -u origin BRANCH_<YOUR-REGISTERED-SQUAD-NAME>
 ```
 
-Les noms recommandes sont `team-01`, `team-02`, etc. Les equipes ne doivent pas pousser directement sur `main`.
+Replace all placeholders; ensure the branch name uses the same squad name as at registration.
+Do not include `.env`, API credentials, real private claim data, or unauthorized datasets.
 
-## Ce que l'organisateur doit verifier
-
-- le representant a accepte l'invitation GitHub ;
-- la branche de l'equipe existe sur le depot central ;
-- l'equipe a documente son lancement dans son README ;
-- aucune cle, donnee personnelle ou dataset interdit n'est pousse ;
-- les resultats sont fournis selon [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
+**Deadline from email:** December 11, 2026 at midnight. The source email does not clarify the time zone or whether midnight is the beginning or end of December 11. Resolve the ambiguity with organizers; submit early.
